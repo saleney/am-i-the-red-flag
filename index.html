@@ -100,11 +100,29 @@ button:disabled{opacity:.5;cursor:wait}
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@500;700&display=swap');
 body{background:radial-gradient(circle at 10% 10%,#ffe477 0 42px,transparent 43px),radial-gradient(circle at 91% 18%,#b9e6ee 0 58px,transparent 59px),#fff8e8;color:#293c3b;font-family:"Space Grotesk",system-ui,sans-serif}.app{padding:28px;border:3px solid #293c3b;border-radius:32px 18px 36px 21px;background:#fffdf7;box-shadow:7px 8px 0 rgba(41,60,59,.18)}h1,.verdict{font-family:Fraunces,Georgia,serif;color:#293c3b}h1{max-width:100%;white-space:normal;font-size:clamp(2.7rem,10vw,4.5rem);overflow-wrap:anywhere}.subtitle{font-family:Fraunces,Georgia,serif;color:#69746d}textarea{border:2px solid #293c3b;border-radius:18px;background:#fff;color:#293c3b;font-family:"Space Grotesk",sans-serif}button{border:2px solid #293c3b;background:#91cb8d;color:#293c3b;box-shadow:3px 3px 0 #293c3b;font-family:"DM Mono",monospace}.footer{font-family:"DM Mono",monospace}.salene-home-link{font-family:"DM Mono",monospace}
 </style>
+<style>
+/* A case note, with the original judgment toy intact. */
+body{background:#f0efeb;color:#252622}
+.app{padding:24px 0;border:0;border-radius:0;box-shadow:none;background:none}
+h1,.verdict{color:#252622;font-weight:500;line-height:1.04}
+.production{font:10px "DM Mono",monospace;letter-spacing:.1em;color:#98553d;margin:0 0 24px}
+.subtitle,.message,.score{color:#6b685f}
+textarea{border:1px solid #aaa69b;border-radius:0;background:transparent;color:#252622}
+textarea:focus{border-color:#98553d;background:#f8f5ef;outline:1px solid #98553d}
+button{border:1px solid #98553d;border-radius:0;background:#98553d;color:#fff9ef;box-shadow:none;min-height:44px}
+button:focus-visible{outline:2px solid #252622;outline-offset:3px}
+.result{border-top-color:#aaa69b}.verdict{color:#98553d}.score{font:11px "DM Mono",monospace}
+.copy{background:none;color:#98553d}.footer{color:#6b685f}
+.salene-home-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border:0;border-radius:0;background:none;color:#98553d;box-shadow:none}
+.salene-home-link:hover,.salene-home-link:focus-visible{background:none;text-decoration:underline;outline-color:#98553d}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 
 <body>
 <main class="app">
 
+<p class="production">CASE NOTE / QUESTIONABLE CONDUCT</p>
 <h1>Am I The Red Flag? 🚩</h1>
 
 <p class="subtitle">Tell me what happened. I'll be honest.</p>
