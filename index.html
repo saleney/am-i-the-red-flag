@@ -122,14 +122,13 @@ button:focus-visible{outline:2px solid #252622;outline-offset:3px}
 <body>
 <main class="app">
 
-<p class="production">CASE NOTE / QUESTIONABLE CONDUCT</p>
 <h1>Am I The Red Flag? 🚩</h1>
 
 <p class="subtitle">Tell me what happened. I'll be honest.</p>
 
 <textarea id="story" maxlength="2000" placeholder="What happened?"></textarea>
 
-<button id="judge">JUDGE ME</button>
+<button id="judge">Judge me</button>
 
 <section class="result" id="result">
   <div class="emoji" id="emoji"></div>
@@ -374,7 +373,7 @@ function judgeStory(){
     copy.classList.add("show");
 
     judge.disabled = false;
-    judge.textContent = "JUDGE ME";
+    judge.textContent = "Judge me";
 
     /*
       Clear the box so the user can immediately
