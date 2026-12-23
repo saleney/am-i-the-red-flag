@@ -135,7 +135,7 @@ button:focus-visible{outline:2px solid #252622;outline-offset:3px}
   <h2 class="verdict" id="verdict"></h2>
   <p class="score" id="score"></p>
   <p class="message" id="message"></p>
-  <button class="copy" id="copy">COPY VERDICT</button>
+  <button class="copy" id="copy">Copy verdict</button>
 </section>
 
 <div class="footer">For entertainment purposes only.<br><a class="salene-home-link" href="https://saleney.github.io/">← Back to Salene’s Playground</a></div>
@@ -303,6 +303,37 @@ function analyze(text){
   }
 
   /*
+    Added 23 Dec 2026: texting habits, petty moves, and when they did it.
+  */
+  const has = words => words.some(w => t.includes(w));
+  if(has(["left him on read","left her on read","left them on read","left it on read","double texted","double-texted","double text","drunk texted","drunk-texted","drunk text","texted him at 3","texted her at 3","sent 10 texts","sent ten texts"])){
+    return {
+      type:"red",
+      score: randomNumber(30,55),
+      emoji:"🚩",
+      title:"WE HAVE SOME CONCERNS",
+      message:"Leaving them on read for three days is a choice. So is the 3am text."
+    };
+  }
+  if(has(["liked an old photo","liked his old photo","liked her old photo","subtweet","vague post","posted about him","posted about her","kept his hoodie","kept her hoodie","kept the hoodie","watched his story","watched her story","stalked his","stalked her"])){
+    return {
+      type:"mixed",
+      score: randomNumber(20,40),
+      emoji:"🟡",
+      title:"MILDLY PETTY",
+      message:"Petty, but honestly understandable."
+    };
+  }
+  if(has(["he cheated","she cheated","they cheated","cheated on me","he lied","she lied","lied to me","ghosted me","he ghosted","she ghosted","they ghosted","he left me on read","she left me on read","he blocked me","she blocked me"])){
+    return {
+      type:"green",
+      score: randomNumber(3,15),
+      emoji:"🟢",
+      title:"NOT THE RED FLAG",
+      message:"Oh no. That's on them."
+    };
+  }
+  /*
     HEALTHY / NORMAL RESPONSES
   */
 
@@ -326,7 +357,7 @@ function analyze(text){
       score: randomNumber(5,21),
       emoji:"🟢",
       title:"NOT THE RED FLAG",
-      message:"You communicated, set a boundary, or made a reasonable choice. This one might actually be on them."
+      message:"Sounds like you handled it. This one's on them."
     };
   }
 
@@ -340,7 +371,7 @@ function analyze(text){
     score: randomNumber(15,35),
     emoji:"🟡",
     title:"IT'S COMPLICATED",
-    message:"I need more context before I'm ready to convict either party."
+    message:"Could go either way. Tell me more."
   };
 }
 
@@ -358,7 +389,7 @@ function judgeStory(){
   }
 
   judge.disabled = true;
-  judge.textContent = "JUDGING...";
+  judge.textContent = "Judging…";
 
   setTimeout(()=>{
 
@@ -409,15 +440,15 @@ https://saleney.github.io/am-i-the-red-flag/`;
 
     await navigator.clipboard.writeText(text);
 
-    copy.textContent = "COPIED ✓";
+    copy.textContent = "Copied";
 
     setTimeout(()=>{
-      copy.textContent = "COPY VERDICT";
+      copy.textContent = "Copy verdict";
     },1600);
 
   }catch(error){
 
-    copy.textContent = "SELECT & COPY";
+    copy.textContent = "Select and copy";
 
   }
 
